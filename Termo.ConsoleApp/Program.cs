@@ -1,9 +1,19 @@
-﻿namespace Termo.ConsoleApp;
+﻿using static Termo.ConsoleApp.GameLogic;
 
-class Program
+internal class Program
 {
-    static void Main(string[] args)
+    private static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        int attempts = 0;
+        string word = GetRandomWord();
+        LetterResult[] result;
+        do
+        {
+            string guess = GetValidGuess();
+            result = CheckLetters(word, guess); 
+            PrintResult(result);
+            attempts++;
+        }
+        while (!HasWon(result) && attempts < maxAttempts);
     }
 }
