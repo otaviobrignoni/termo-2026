@@ -12,21 +12,7 @@ public static class GameLogic
     public const string Boxes = "( )( )( )( )( )";
 
     public record LetterResult(char Letter, LetterState State);
-    private static readonly string[] words = [
-        "AMIGO", "BLOCO", "CASAL", "DENTE", "FALSO",
-        "GOSTO", "HOTEL", "IDEAL", "JOGAR", "LIMPO",
-        "MAGIA", "NOBRE", "OPERA", "PONTO", "QUASE",
-        "RISCO", "SORTE", "TEMPO", "UNICO", "VALOR",
-        "ZERAR", "BANCO", "CARGO", "DADOS", "ETAPA",
-        "FREIO", "GRUPO", "HUMOR", "IMPAR", "JANTA",
-        "LEGAL", "MORTE", "NIVEL", "ORDEM", "PLANO",
-        "QUEDA", "RAIVA", "SALTO", "TEXTO", "USADO",
-        "VIVER", "ZEBRA", "AREIA", "BRISA", "CLARO",
-        "DUPLA", "EXATO", "FOLHA", "GRAFO", "HASTE",
-        "ICONE", "JUNTO", "LARGO", "MASSA", "NEVAR",
-        "OCEAN", "PRATO", "QUILO", "ROCHA", "SINAL",
-        "TRONO", "URUBU", "VAPOR", "XADRE", "ZONAL"
-    ];
+    private static readonly string[] words = File.ReadAllLines("words.txt").Select(w => w.Trim().ToUpperInvariant()).Where(w => w.Length == 5).Distinct().ToArray();
     public static void RunGame()
     {
         int attempt = 0;
